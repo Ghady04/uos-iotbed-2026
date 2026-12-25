@@ -26,13 +26,13 @@
 |:---:|:---:|:---:|:---:|
 | captured packets | traffic classes | selected behavioral features | best four-class accuracy* |
 
-\* Random Forest result reported in the current paper draft; see [Research results](#research-results).
+\* Random Forest result reported in a draft of the accompanying research paper; see [Research results](#research-results).
 
 ## The project
 
 UoS-IoTBed-2026 is a labeled network-traffic dataset collected from a smart-home IoT testbed for evaluating machine-learning intrusion detection. The study examines normal traffic alongside denial-of-service (DoS) flooding, port scanning, and SSH brute-force activity.
 
-The testbed combines a Raspberry Pi, an IP camera, Zigbee sensors, and a MikroTik router. The accompanying paper draft describes the capture and modeling methodology.
+The testbed combines a Raspberry Pi, an IP camera, Zigbee sensors, and a MikroTik router. The accompanying research paper, which is not included in this repository, describes the capture and modeling methodology.
 
 ## From testbed to detection
 
@@ -50,9 +50,9 @@ flowchart LR
 
 ## Research results
 
-The figures below are reported in **Research Paper - IoT IDS draft 2**. They summarize the draft's experiments and have not been independently reproduced as part of this repository.
+The figures below come from a draft of the accompanying research paper. They summarize its experiments and have not been independently reproduced as part of this repository.
 
-| Experiment | Result reported in draft |
+| Experiment | Reported result |
 |---|---:|
 | Binary classification — Random Forest | **99.78% accuracy** |
 | Binary classification — XGBoost | **99.73% accuracy** |
@@ -60,7 +60,7 @@ The figures below are reported in **Research Paper - IoT IDS draft 2**. They sum
 | Cross-dataset evaluation on testbed — CIC-IDS2017 | **74.80% accuracy** |
 | Cross-dataset evaluation on testbed — Bot-IoT | **61.92% accuracy** |
 
-The draft also describes a real-time dashboard for classifying mirrored traffic and generating alerts. **This repository contains the paper and CSV data; it does not include the dashboard implementation, model code, or trained model files.**
+The paper also describes a real-time dashboard for classifying mirrored traffic and generating alerts. **This repository contains the CSV dataset only; it does not include the paper, dashboard implementation, model code, or trained model files.**
 
 ## Dataset contents
 
@@ -74,13 +74,13 @@ The draft also describes a real-time dashboard for classifying mirrored traffic 
 
 ## Data and privacy
 
-The selected model features described in the paper exclude source and destination IP addresses and port numbers. **The CSV files themselves retain network metadata**, including packet timestamps, private-network IP addresses, and port information. This repository is private; review the data and access list before sharing it or changing repository visibility. The paper draft also contains author and university identifiers.
+The selected model features described in the paper exclude source and destination IP addresses and port numbers. **The CSV files themselves retain network metadata**, including packet timestamps, private-network IP addresses, and port information.
 
 ## Repository layout
 
 ```text
 .
-├── Research Paper - IoT IDS draft 2.docx
+├── README.md
 └── dataset
     ├── attacks
     │   ├── bf_final.csv
