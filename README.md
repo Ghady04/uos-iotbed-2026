@@ -72,6 +72,41 @@ The paper also describes a real-time dashboard for classifying mirrored traffic 
 | [`dataset/attacks/portscan_final.csv`](dataset/attacks/portscan_final.csv) | Port-scanning traffic |
 | [`dataset/attacks/bf_final.csv`](dataset/attacks/bf_final.csv) | Brute-force traffic |
 
+## Column guide
+
+Each row is one packet. Descriptions below were checked against `dataset/full/iot_ids_dataset.csv`.
+
+| Column | Meaning |
+|---|---|
+| `frame.number` | Packet number within its original capture; not unique in the combined file |
+| `frame.time` | Capture timestamp. Normal traffic uses a `+04` offset; attack traffic uses UTC |
+| `frame.len` | Captured frame length in bytes |
+| `ip.src`, `ip.dst` | Source and destination IP addresses |
+| `ip.proto` | IP protocol number: 1 = ICMP, 2 = IGMP, 6 = TCP, 17 = UDP |
+| `ip.ttl` | IP time-to-live |
+| `is_tcp`, `is_udp`, `is_igmp` | 1 if the packet uses that protocol, otherwise 0 |
+| `src_port`, `dst_port` | Source and destination ports; blank for ICMP and IGMP |
+| `tcp.flags` | TCP flags in hexadecimal, for example `0x0002` = SYN; blank for non-TCP packets |
+| `payload_length` | Payload length in bytes; blank in a small number of rows |
+| `is_well_known_port` | 1 if `dst_port` is below 1024, otherwise 0 |
+| `is_iot_port` | 1 if `dst_port` is 1883 or 9000, otherwise 0 |
+| `attack` | 0 = normal, 1 = attack |
+| `attack_type` | Traffic class; see the table below |
+
+### Traffic classes
+
+| `attack_type` | Class | Packets |
+|:---:|---|---:|
+| 0 | Normal | 218,680 |
+| 1 | Port scanning | 31,957 |
+| 2 | Denial of service (DoS) | 41,706 |
+| 3 | SSH brute force | 29,631 |
+
+### Notes
+
+- `dataset/normal/final_normal.csv` has no `attack_type` column; its rows have `attack_type` 0 in the combined file.
+- In 16,036 rows, `payload_length` is larger than `frame.len`, so the two columns should not be assumed to describe the same length measurement.
+
 ## Data and privacy
 
 The selected model features described in the paper exclude source and destination IP addresses and port numbers. **The CSV files themselves retain network metadata**, including packet timestamps, private-network IP addresses, and port information.
